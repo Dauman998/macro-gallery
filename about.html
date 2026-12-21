@@ -204,13 +204,53 @@
       text-transform: uppercase;
     }
 
-    /* MOBILE                                                             */
-    @media (max-width: 760px) {
-      .about-container { flex-direction: column; height: auto; max-height: none; }
-      .about-photo { flex: none; width: 100%; height: 60vw; }
-      .about-panel { width: 100%; height: auto; overflow-y: visible; }
+    /* Keep the approved logo unchanged; reduce surrounding space on small screens. */
+    @media (max-width: 600px), (max-height: 600px) {
+      header { padding: 0.8rem 1.1rem; }
+      .hamburger-menu { margin-right: 0; }
+      .header-content { position: relative; z-index: 100; }
+      .main-nav {
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        padding: 5.8rem 2rem 1.5rem;
+        overflow-y: auto;
+      }
+      .main-nav ul { gap: 1.15rem; }
+    }
+
+    /* RESPONSIVE — allow the page, not a cramped text panel, to scroll. */
+    @media (max-width: 1000px), (max-height: 800px) {
+      .about-page { height: auto; min-height: 100vh; padding: 8.2rem 1.5rem 2rem; }
+      .about-container { height: auto; max-height: none; flex-shrink: 0; }
+      .about-photo { align-self: center; display: flex; align-items: center; }
+      .about-photo img { height: auto; object-fit: contain; object-position: center; }
+      .about-panel { min-width: 0; overflow: visible; justify-content: center; padding: 2rem 1.6rem; }
+      .about-text { font-size: 0.95rem; line-height: 1.8; }
+      .ex-detail, .ex-year { font-size: 0.82rem; line-height: 1.5; }
+      .ex-year { color: rgba(0,0,0,0.60); flex-shrink: 0; }
+      .section-label { font-size: 0.72rem; color: rgba(0,0,0,0.62); }
+    }
+
+    /* Phone and smaller tablet portrait: show the complete portrait above the text. */
+    @media (max-width: 860px) {
+      .about-container { flex-direction: column; }
+      .about-photo { flex: none; width: 100%; justify-content: center; }
+      .about-photo img { width: min(100%, 320px); height: auto; }
       .about-caption { display: none; }
-      .about-page { padding: 7rem 1.2rem 2rem; height: auto; }
+      .about-panel { width: 100%; padding: 1.8rem 1.4rem; }
+    }
+
+    /* A sideways phone: preserve the side-by-side layout but allow vertical scrolling. */
+    @media (min-width: 640px) and (max-width: 860px) and (max-height: 600px) and (orientation: landscape) {
+      .about-container { flex-direction: row; }
+      .about-photo { flex: 0 0 40%; width: auto; align-self: flex-start; }
+      .about-photo img { width: 100%; }
+      .about-panel { width: auto; padding: 1.5rem; }
+    }
+
+    @media (max-width: 600px), (max-height: 600px) {
+      .about-page { padding: 6.4rem 1rem 1.5rem; justify-content: flex-start; }
     }
 
   </style>
