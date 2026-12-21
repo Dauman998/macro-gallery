@@ -162,7 +162,7 @@
       text-wrap: pretty;
     }
 
-    .about-exhibitions { border-top: 1px solid rgba(0,0,0,0.10); padding-top: 1.4rem; }
+    .about-exhibitions { border-top: 1px solid rgba(0,0,0,0.10); padding-top: 1.4rem; margin-inline: 1.5rem; }
 
     .section-label {
       font-family: "Figtree", sans-serif;
@@ -198,7 +198,11 @@
       font-weight: 300;
       color: rgba(0,0,0,0.64);
       line-height: 1.5;
-      text-align: left;
+      flex: 1;
+      min-width: 0;
+      text-align: justify;
+      text-align-last: left;
+      text-justify: inter-word;
       text-wrap: pretty;
     }
 
@@ -269,6 +273,7 @@
       .about-panel { min-width: 0; padding: 3rem 2.5rem; overflow-y: visible; }
       .about-text { font-size: 1.1rem; line-height: 1.8; }
       .section-label { font-size: 0.85rem; }
+      .about-exhibitions { margin-inline: 2rem; }
       .ex-year, .ex-detail { font-size: 0.95rem; }
       .ex-year { min-width: 2.5rem; }
     }
@@ -276,9 +281,13 @@
     /* Avoid stretched word gaps when the actual text column gets narrow. */
     @media (max-width: 600px) {
       .about-text { text-align: left; }
+      .about-exhibitions { margin-inline: 0.6rem; }
+      .ex-detail { text-align: left; }
     }
     @container about-copy (max-width: 400px) {
       .about-text { text-align: left; }
+      .about-exhibitions { margin-inline: 0.6rem; }
+      .ex-detail { text-align: left; }
     }
 
   </style>
