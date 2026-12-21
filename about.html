@@ -201,9 +201,9 @@
       flex: 1;
       min-width: 0;
       text-align: justify;
-      text-align-last: left;
+      text-align-last: justify;
       text-justify: inter-word;
-      text-wrap: pretty;
+      text-wrap: balance;
     }
 
     /* Keep the approved logo unchanged; reduce surrounding space on small screens. */
@@ -282,12 +282,12 @@
     @media (max-width: 600px) {
       .about-text { text-align: left; }
       .about-exhibitions { margin-inline: 0.6rem; }
-      .ex-detail { text-align: left; }
+      .ex-detail { text-align: left; text-align-last: left; text-wrap: pretty; }
     }
     @container about-copy (max-width: 400px) {
       .about-text { text-align: left; }
       .about-exhibitions { margin-inline: 0.6rem; }
-      .ex-detail { text-align: left; }
+      .ex-detail { text-align: left; text-align-last: left; text-wrap: pretty; }
     }
 
   </style>
