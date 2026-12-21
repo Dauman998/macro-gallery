@@ -142,14 +142,14 @@
     .contact-page {
       flex: 1;
       background-color: #f9f6f2;
-      padding: 0 2rem;
-      padding-top: 7rem;
+      padding: 7rem 2rem 2rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       box-sizing: border-box;
-      height: 100vh;
+      min-height: 100vh;
+      height: auto;
     }
 
     /* OUTER BOX                                                          */
@@ -157,7 +157,8 @@
       position: relative;
       width: 100%;
       max-width: 900px;
-      height: calc((100vh - 7rem) * 0.75);
+      height: auto;
+      flex-shrink: 0;
       border-radius: 8px;
       overflow: hidden;
       background-image: url('macro.jpg');  /* <- swap macro image filename here */
@@ -166,10 +167,10 @@
       background-color: #c8c8c8;           /* <- placeholder until image added  */
     }
 
-    /* FORM OVERLAY — full container, form pinned to bottom              */
+    /* FORM OVERLAY — contains both the form and social links             */
     .contact-form-section {
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
+      position: relative;
+      min-height: calc((100vh - 7rem) * 0.75);
       background: rgba(249,246,242,0.55);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
@@ -282,7 +283,8 @@
       display: flex;
       justify-content: center;
       gap: 0.9rem;
-      padding: 3rem 0 0.4rem;
+      padding: 1.2rem 0 0.4rem;
+      flex-shrink: 0;
     }
 
     .social-icon {
@@ -331,7 +333,7 @@
       .form-group input, .form-group textarea { font-size: 1rem; min-height: 44px; }
       .contact-form-section h3 { font-size: 0.9rem; color: rgba(0,0,0,0.70); }
       button[type="submit"] { min-height: 44px; font-size: 0.75rem; }
-      .page-social { padding: 1.8rem 0 0.4rem; flex-shrink: 0; }
+      .page-social { padding: 1.2rem 0 0.4rem; }
     }
 
     @media (max-width: 600px), (max-height: 600px) {
@@ -401,17 +403,17 @@
           <p id="formStatus" class="form-status" aria-live="polite"></p>
 
         </form>
+
+        <div class="page-social" aria-label="Social links">
+          <a class="social-icon instagram" href="https://www.instagram.com/macronovo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5Zm10.0 1.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+          </a>
+          <a class="social-icon facebook" href="https://www.facebook.com/danbaumanphotography" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.2-1.5 1.6-1.5H16.7V5c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.5V11H7.2v3h2.6v8h3.7Z"/></svg>
+          </a>
+        </div>
       </section>
 
-    </div>
-
-    <div class="page-social" aria-label="Social links">
-      <a class="social-icon instagram" href="https://www.instagram.com/macronovo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5Zm10.0 1.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
-      </a>
-      <a class="social-icon facebook" href="https://www.facebook.com/danbaumanphotography" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.2-1.5 1.6-1.5H16.7V5c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.5V11H7.2v3h2.6v8h3.7Z"/></svg>
-      </a>
     </div>
 
   </main>
