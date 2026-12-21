@@ -19,23 +19,23 @@ body{background:#f9f6f2;color:#171717;font-family:"Figtree",Arial,sans-serif}
 .home-actions a:focus-visible{outline:2px solid #171717;outline-offset:5px}
 .home-actions .entry{border:1px solid rgba(36,36,36,.40);background:rgba(249,246,242,.48);min-width:140px;padding:.75rem 2rem;letter-spacing:.1em;font-weight:400;transition:background .2s,color .2s;text-shadow:none}
 .home-actions .entry:hover{background:#171717;color:#fff}
-.art-caption{display:flex;flex-direction:column;gap:.36rem;color:#222;font-size:clamp(1rem,1.12vw,1.5rem);line-height:1.35;text-align:center;text-shadow:0 0 4px #fff,0 0 8px #fff}
+.art-caption{position:absolute;left:clamp(1rem,2.25vw,2.8rem);bottom:clamp(1rem,2.25vw,2.8rem);max-width:43%;display:flex;flex-direction:column;gap:.36rem;color:#222;font-size:clamp(1.05rem,1.25vw,1.7rem);line-height:1.35;text-align:left;text-shadow:0 0 4px #fff,0 0 8px #fff}
 .art-caption .caption-sub{font-size:.9em;font-weight:400}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 @media (orientation:portrait){
- .home-hero{grid-template-rows:minmax(110px,1fr) auto minmax(165px,1fr);align-items:center}
+ .home-hero{grid-template-rows:minmax(110px,1fr) auto auto minmax(90px,1fr);align-items:center}
  .home-hero img{position:static;grid-row:2;width:100%;height:auto;object-fit:contain}
  .home-title{grid-row:1;position:static;transform:none;justify-self:center;gap:1rem}
  .title-name{font-size:clamp(2.1rem,6vw,4rem)}
- .art-caption{text-shadow:none}
- .home-actions{grid-row:3;position:static;transform:none;justify-self:center;padding:1rem 0}
+ .art-caption{position:static;grid-row:3;justify-self:start;margin:.75rem 1rem 0;max-width:calc(100% - 2rem);text-shadow:none}
+ .home-actions{grid-row:4;position:static;transform:none;justify-self:center;padding:1rem 0}
 }
 @media (orientation:landscape) and (max-height:450px){
  .home-title{gap:.65rem}
  .title-name{font-size:clamp(2rem,3.15vw,2.75rem)}
  .title-sub{font-size:.95rem}
  .home-actions{top:79%;gap:.45rem}
- .art-caption{font-size:.85rem;gap:.1rem}
+ .art-caption{font-size:.85rem;gap:.1rem;left:.75rem;bottom:.7rem;max-width:36%}
  .home-actions .entry{padding:.35rem 1.5rem;min-height:40px}
 }
 @media(prefers-reduced-motion:reduce){.home-actions .entry{animation:none;transition:none}}
@@ -46,9 +46,9 @@ body{background:#f9f6f2;color:#171717;font-family:"Figtree",Arial,sans-serif}
 <img src="images/home-featured.webp" alt="Macro photograph of brown sugar and water on an iPad screen" width="2048" height="1365" fetchpriority="high" />
 <h1 class="home-title"><span class="title-name">dan bauman</span><span class="title-sub">photography</span></h1>
 <div class="home-actions">
-<p class="art-caption"><span>Brown sugar / water</span><span class="caption-sub">Macro photograph of an iPad screen</span></p>
 <nav aria-label="Gallery entrance"><a class="entry" href="gallery.html">enter</a></nav>
 </div>
+<p class="art-caption"><span>Brown sugar / water</span><span class="caption-sub">Macro photograph of an iPad screen</span></p>
 </main>
 </body>
 </html>
