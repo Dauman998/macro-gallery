@@ -301,29 +301,41 @@
     .social-icon.instagram { background: #111; }
     .social-icon.facebook { background: #111; }
 
-    /* MOBILE                                                             */
-    @media (max-width: 760px) {
+    /* Keep the approved logo unchanged; reduce surrounding space on small screens. */
+    @media (max-width: 600px), (max-height: 600px) {
+      header { padding: 0.8rem 1.1rem; }
+      .hamburger-menu { margin-right: 0; }
+      .header-content { position: relative; z-index: 100; }
+      .main-nav {
+        max-width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        padding: 5.8rem 2rem 1.5rem;
+        overflow-y: auto;
+      }
+      .main-nav ul { gap: 1.15rem; }
+    }
+
+    /* RESPONSIVE — maintain the frosted photograph and let the form grow. */
+    @media (max-width: 1000px), (max-height: 800px) {
+      .contact-page { height: auto; min-height: 100vh; padding: 8.2rem 1.5rem 2rem; }
+      .contact-container { height: auto; flex-shrink: 0; }
       .contact-form-section {
         position: relative;
-        width: 100%;
-        height: auto;
-        background: #f9f6f2;
-        backdrop-filter: none;
-        padding: 2rem 1.2rem;
+        min-height: 440px;
+        padding: 2rem 1.5rem;
         justify-content: center;
       }
-      .contact-page { padding: 7rem 1.2rem 6rem; height: auto; }
-      .contact-container { height: auto; background-image: none; background-color: transparent; }
-      .page-social {
-        position: fixed;
-        bottom: 0; left: 0; right: 0;
-        max-width: 100%;
-        justify-content: center;
-        padding: 0.8rem 0;
-        background: rgba(249,246,242,0.90);
-        backdrop-filter: blur(8px);
-        z-index: 90;
-      }
+      .form-group label { font-size: 0.75rem; color: rgba(0,0,0,0.65); }
+      .form-group input, .form-group textarea { font-size: 1rem; min-height: 44px; }
+      .contact-form-section h3 { font-size: 0.9rem; color: rgba(0,0,0,0.65); }
+      button[type="submit"] { min-height: 44px; font-size: 0.75rem; }
+      .page-social { padding: 1.8rem 0 0.4rem; flex-shrink: 0; }
+    }
+
+    @media (max-width: 600px), (max-height: 600px) {
+      .contact-page { padding: 6.4rem 1rem 1.5rem; justify-content: flex-start; }
+      .contact-form-section { padding: 1.8rem 1.2rem; }
     }
 
   </style>
