@@ -116,6 +116,25 @@ body,.home-hero{background:#fff}
 @media(orientation:landscape){
  .home-hero img{width:min(100%,max(82vw,calc((100dvh - 2 * var(--mat-band)) * 1.5)));object-fit:cover;object-position:50% 43%}
 }
+
+/* Bottom-weighted white mat. Reduce the upper margin to give the artwork more room. */
+@media(orientation:landscape){
+ :root{--mat-top:clamp(54px,4.6vh,72px);--mat-bottom:clamp(88px,10.5vh,138px)}
+ .home-hero{grid-template-rows:var(--mat-top) minmax(0,1fr) var(--mat-bottom)}
+ .home-hero img{width:min(100%,max(82vw,calc((100dvh - var(--mat-top) - var(--mat-bottom)) * 1.5)));object-fit:cover;object-position:50% 43%}
+ .home-title{top:calc(50% + (var(--mat-top) - var(--mat-bottom)) / 2)}
+ .hamburger-menu{top:calc(var(--mat-top) / 2);height:50px;width:70px;gap:7px}
+ .hamburger-menu span{width:42px;height:3.5px}
+ .hamburger-menu.active span:nth-child(1){transform:translateY(10.5px) rotate(45deg)}
+ .hamburger-menu.active span:nth-child(3){transform:translateY(-10.5px) rotate(-45deg)}
+}
+@media(orientation:landscape) and (max-height:450px){
+ :root{--mat-top:48px;--mat-bottom:68px}
+ .hamburger-menu{width:56px;height:44px;gap:6px}
+ .hamburger-menu span{width:34px;height:3px}
+ .hamburger-menu.active span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+ .hamburger-menu.active span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+}
 </style>
 </head>
 <body>
