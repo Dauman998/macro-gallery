@@ -13,7 +13,7 @@ body{background:#f9f6f2;color:#171717;font-family:"Figtree",Arial,sans-serif}
 .home-title{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1.55rem;width:max-content;max-width:calc(100% - 2rem);text-align:center;font-weight:400;text-shadow:0 0 6px rgba(255,255,255,.55)}
 .title-name{font-size:clamp(2.75rem,3.15vw,5rem);line-height:1;letter-spacing:.02em}
 .title-sub{font-size:clamp(1rem,1.15vw,1.55rem);line-height:1.1;letter-spacing:.1em}
-.home-actions{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(1rem,2.5vw,3rem);width:max-content;max-width:calc(100% - 2rem);text-align:center}
+.home-actions{position:absolute;top:calc(75% + clamp(1.2rem,1.6vw,2rem));left:50%;transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(1rem,2.5vw,3rem);width:max-content;max-width:calc(100% - 2rem);text-align:center}
 .home-actions a{color:#171717;text-decoration:none;font-size:clamp(1.05rem,1.15vw,1.5rem);letter-spacing:.06em;font-weight:500;display:flex;align-items:center;justify-content:center;min-height:44px;text-shadow:0 0 8px rgba(255,255,255,.9)}
 .home-actions a:not(.entry):hover{text-decoration:underline;text-underline-offset:6px}
 .home-actions a:focus-visible{outline:2px solid #171717;outline-offset:5px}
@@ -31,7 +31,7 @@ body{background:#f9f6f2;color:#171717;font-family:"Figtree",Arial,sans-serif}
  .home-title{gap:.65rem}
  .title-name{font-size:clamp(2rem,3.15vw,2.75rem)}
  .title-sub{font-size:.95rem}
- .home-actions{bottom:7%}
+ .home-actions{top:80%}
 }
 @media(prefers-reduced-motion:reduce){.home-actions .entry{animation:none;transition:none}}
 </style>
