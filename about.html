@@ -189,23 +189,6 @@
       line-height: 1.5;
     }
 
-    /* CAPTION — sits at the bottom of the photo box itself              */
-    .about-caption {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      padding: 2rem 1.2rem 1rem;
-      background: linear-gradient(transparent, rgba(249,246,242,0.75));
-    }
-
-    .about-caption p {
-      font-family: "Figtree", sans-serif;
-      font-size: 0.68rem;
-      font-weight: 300;
-      color: rgba(0,0,0,0.50);
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-    }
-
     /* Keep the approved logo unchanged; reduce surrounding space on small screens. */
     @media (max-width: 600px), (max-height: 600px) {
       header { padding: 0.8rem 1.1rem; }
@@ -239,7 +222,6 @@
       .about-container { flex-direction: column; }
       .about-photo { flex: none; width: 100%; justify-content: center; }
       .about-photo img { width: min(100%, 320px); height: auto; }
-      .about-caption { display: none; }
       .about-panel { width: 100%; padding: 1.8rem 1.4rem; }
     }
 
@@ -276,7 +258,6 @@
       .section-label { font-size: 0.84rem; }
       .ex-year, .ex-detail { font-size: 0.94rem; }
       .ex-year { min-width: 2.5rem; }
-      .about-caption p { font-size: 0.76rem; }
     }
 
   </style>
@@ -315,9 +296,6 @@
 
       <div class="about-photo">
         <img src="portrait.jpg" alt="Dan Bauman" />
-        <div class="about-caption">
-          <p>Dan Bauman · New York</p>
-        </div>
       </div>
 
       <div class="about-panel">
