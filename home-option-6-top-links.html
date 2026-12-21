@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dan Bauman Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#f9f6f2;color:#171717;font-family:"Figtree",Arial,sans-serif}
+.home-hero{position:relative;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:1fr;overflow:hidden}
+.home-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.home-title{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1.55rem;width:max-content;max-width:calc(100% - 2rem);text-align:center;font-weight:400;text-shadow:0 0 6px rgba(255,255,255,.55)}
+.title-name{font-size:clamp(2.75rem,3.15vw,5rem);line-height:1;letter-spacing:.02em}
+.title-sub{font-size:clamp(1rem,1.15vw,1.55rem);line-height:1.1;letter-spacing:.1em}
+.home-actions{position:absolute;top:calc(75% + clamp(1.2rem,1.6vw,2rem));left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.15rem;width:max-content;max-width:calc(100% - 2rem);text-align:center}
+.home-actions a{color:#171717;text-decoration:none;font-size:clamp(1.05rem,1.15vw,1.5rem);letter-spacing:.06em;font-weight:500;display:flex;align-items:center;justify-content:center;min-height:44px;text-shadow:0 0 8px rgba(255,255,255,.9)}
+.home-actions a:not(.entry):hover{text-decoration:underline;text-underline-offset:6px}
+.home-actions a:focus-visible{outline:2px solid #171717;outline-offset:5px}
+.home-actions .entry{border:1px solid rgba(36,36,36,.40);background:rgba(249,246,242,.48);min-width:140px;padding:.75rem 2rem;letter-spacing:.1em;font-weight:400;transition:background .2s,color .2s;text-shadow:none}
+.home-actions .entry:hover{background:#171717;color:#fff}
+.art-caption{position:absolute;left:clamp(1rem,2.25vw,2.8rem);bottom:clamp(1rem,2.25vw,2.8rem);max-width:43%;display:flex;flex-direction:column;gap:.36rem;color:#543d27;font-size:clamp(1.05rem,1.25vw,1.7rem);line-height:1.35;text-align:left;text-shadow:0 0 4px #fff,0 0 8px #fff}
+.art-caption .caption-sub{font-size:.9em;font-weight:400}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@media (orientation:portrait){
+ .home-hero{grid-template-rows:minmax(150px,1fr) auto minmax(100px,1fr);align-items:center}
+ .home-hero img{position:static;grid-row:2;width:100%;height:auto;object-fit:contain}
+ .home-title{grid-row:1;position:static;transform:none;justify-self:center;gap:1rem}
+ .title-name{font-size:clamp(2.1rem,6vw,4rem)}
+ .art-caption{position:static;grid-row:3;justify-self:start;align-self:center;margin:.75rem 1rem;max-width:calc(100% - 2rem);text-shadow:none}
+ .home-actions{grid-row:4;position:static;transform:none;justify-self:center;padding:1rem 0}
+}
+@media (orientation:landscape) and (max-height:450px){
+ .home-title{gap:.65rem}
+ .title-name{font-size:clamp(2rem,3.15vw,2.75rem)}
+ .title-sub{font-size:.95rem}
+ .home-actions{top:79%;gap:.45rem}
+ .art-caption{font-size:.85rem;gap:.1rem;left:.75rem;bottom:.7rem;max-width:36%}
+ .home-actions .entry{padding:.35rem 1.5rem;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){.home-actions .entry{animation:none;transition:none}}
+
+.top-links{position:absolute;z-index:2;top:clamp(1rem,3.2vh,2.4rem);left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:clamp(1.7rem,4vw,5rem);max-width:calc(100% - 2rem);width:max-content;animation:appear 2s ease-in-out 2s both}
+.top-links a{font-size:clamp(1.05rem,1.3vw,1.65rem);font-weight:500;color:#171717;letter-spacing:.055em;text-decoration:none;display:flex;align-items:center;min-height:44px;text-shadow:0 0 5px #fff,0 0 10px #fff}
+.top-links a:hover{text-decoration:underline;text-underline-offset:6px}
+.top-links a:focus-visible{outline:2px solid #171717;outline-offset:5px}
+.top-links:focus-within{animation:none}
+@media(orientation:portrait){.top-links{top:.55rem;gap:clamp(1rem,5vw,2.5rem)}.home-title{margin-top:2.4rem}}
+@media(orientation:landscape) and (max-height:450px){.top-links{top:.2rem;gap:2rem}.top-links a{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.top-links{animation:none}}
+</style>
+</head>
+<body>
+<main class="home-hero">
+<img src="images/home-featured.webp" alt="Macro photograph of brown sugar and water on an iPad screen" width="2048" height="1365" fetchpriority="high" />
+<h1 class="home-title"><span class="title-name">dan bauman</span><span class="title-sub">photography</span></h1>
+<nav class="top-links" aria-label="Main navigation"><a href="gallery.html">gallery</a><a href="about.html">about</a><a href="contact/index.html">contact</a></nav>
+<p class="art-caption"><span>Brown sugar / water</span><span class="caption-sub">Macro photograph of an iPad screen</span></p>
+</main>
+</body>
+</html>
