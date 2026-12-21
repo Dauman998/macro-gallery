@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dan Bauman Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#f9f6f2;color:#171717;font-family:"Figtree",Arial,sans-serif}
+.home-hero{position:relative;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:1fr;overflow:hidden}
+.home-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.home-title{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1.55rem;width:max-content;max-width:calc(100% - 2rem);text-align:center;font-weight:500;text-shadow:0 0 6px rgba(255,255,255,.55)}
+.title-name{font-size:clamp(2.75rem,3.15vw,5rem);line-height:1;letter-spacing:.02em}
+.title-sub{font-size:clamp(1rem,1.15vw,1.55rem);line-height:1.1;letter-spacing:.1em}
+.home-actions{position:absolute;bottom:6.5%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.65rem;width:max-content;max-width:calc(100% - 2rem);text-align:center}
+.home-actions a{color:#171717;text-decoration:none;font-size:clamp(1.05rem,1.15vw,1.5rem);letter-spacing:.06em;font-weight:500;display:flex;align-items:center;justify-content:center;min-height:44px;text-shadow:0 0 8px rgba(255,255,255,.9)}
+.home-actions a:not(.entry):hover{text-decoration:underline;text-underline-offset:6px}
+.home-actions a:focus-visible{outline:2px solid #171717;outline-offset:5px}
+.home-actions .entry{border:1px solid rgba(36,36,36,.40);background:rgba(249,246,242,.48);min-width:140px;padding:.75rem 2rem;letter-spacing:.1em;font-weight:400;transition:background .2s,color .2s;text-shadow:none}
+.home-actions .entry:hover{background:#171717;color:#fff}
+.art-caption{display:flex;flex-direction:column;gap:.36rem;color:#222;font-size:clamp(1rem,1.12vw,1.5rem);line-height:1.35;text-align:center;text-shadow:0 0 4px #fff,0 0 8px #fff}
+.art-caption .caption-sub{font-size:.9em;font-weight:400}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@media (orientation:portrait){
+ .home-hero{grid-template-rows:minmax(110px,1fr) auto minmax(165px,1fr);align-items:center}
+ .home-hero img{position:static;grid-row:2;width:100%;height:auto;object-fit:contain}
+ .home-title{grid-row:1;position:static;transform:none;justify-self:center;gap:1rem}
+ .title-name{font-size:clamp(2.1rem,6vw,4rem)}
+ .art-caption{text-shadow:none}
+ .home-actions{grid-row:3;position:static;transform:none;justify-self:center;padding:1rem 0}
+}
+@media (orientation:landscape) and (max-height:450px){
+ .home-title{gap:.65rem}
+ .title-name{font-size:clamp(2rem,3.15vw,2.75rem)}
+ .title-sub{font-size:.95rem}
+ .home-actions{bottom:4%;gap:.55rem}
+ .art-caption{font-size:.85rem;gap:.1rem}
+ .home-actions .entry{padding:.35rem 1.5rem;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){.home-actions .entry{animation:none;transition:none}}
+
+.menu-header{position:fixed;top:0;right:0;z-index:100}
+.hamburger-menu{position:fixed;top:clamp(.8rem,1.6vw,2rem);right:clamp(.8rem,1.6vw,2rem);z-index:102;width:60px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;border:1px solid rgba(23,23,23,.48);border-radius:3px;background:rgba(249,246,242,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);transition:background .2s}
+.hamburger-menu:hover,.hamburger-menu.active{background:#f9f6f2}
+.hamburger-menu span{width:31px;height:2px;background:#222;display:block;transition:transform .3s,opacity .3s}
+.hamburger-menu.active span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hamburger-menu.active span:nth-child(2){opacity:0}
+.hamburger-menu.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.hamburger-menu:focus-visible,.main-nav a:focus-visible{outline:2px solid #222;outline-offset:4px}
+.main-nav{position:fixed;top:0;right:0;width:min(280px,100%);height:100vh;height:100dvh;overflow:auto;background:rgba(249,246,242,.98);padding:6rem 2rem 2rem;z-index:101;transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility .3s;border-left:1px solid rgba(0,0,0,.1)}
+.main-nav.active{transform:none;visibility:visible}
+.main-nav ul{list-style:none;display:flex;flex-direction:column;gap:1.7rem}
+.main-nav a{font-size:1.2rem;letter-spacing:.03em;color:#555;text-decoration:none}
+.main-nav a:hover,.main-nav a.active{color:#171717}
+.menu-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:99}
+.menu-overlay.active{display:block}
+@media(max-width:600px),(max-height:600px){.hamburger-menu{width:52px;height:48px}.hamburger-menu span{width:27px}.main-nav{padding-top:5rem}}
+@media(orientation:portrait) and (max-width:600px){.home-hero{grid-template-rows:minmax(155px,1fr) auto minmax(100px,1fr)}}
+@media(prefers-reduced-motion:reduce){.hamburger-menu,.hamburger-menu span,.main-nav{transition:none}}
+
+
+:root{--mat-band:clamp(76px,9vh,116px);--mat-side:clamp(24px,3vw,64px);--mat-color:#fff;--mat-blur:none}
+.photo-mat{position:absolute;inset:0;z-index:1;pointer-events:none;animation:appear 2.2s ease-in-out 3s both}
+.photo-mat span{position:absolute;background:var(--mat-color);backdrop-filter:var(--mat-blur);-webkit-backdrop-filter:var(--mat-blur)}
+.mat-top{top:0;left:0;right:0;height:var(--mat-band)}
+.mat-bottom{bottom:0;left:0;right:0;height:var(--mat-band)}
+.mat-left{top:var(--mat-band);bottom:var(--mat-band);left:0;width:var(--mat-side)}
+.mat-right{top:var(--mat-band);bottom:var(--mat-band);right:0;width:var(--mat-side)}
+.home-title{z-index:2}
+.hamburger-menu{top:calc(var(--mat-band) / 2);right:var(--mat-side);transform:translateY(-50%);background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;height:52px;width:58px;animation:appear 2.2s ease-in-out 3s both}
+.hamburger-menu:hover,.hamburger-menu.active{background:rgba(255,255,255,.6)}
+.hamburger-menu:focus-visible,.hamburger-menu.active{animation:none;opacity:1}
+.home-actions{bottom:0;height:var(--mat-band);width:calc(100% - 2rem);max-width:none;justify-content:center;z-index:2;animation:appear 2.2s ease-in-out 3s both}
+.art-caption{color:#292521;text-shadow:none;font-size:clamp(1rem,1.15vw,1.5rem);gap:.25rem}
+.art-caption span:first-child{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+@media(orientation:portrait){
+ :root{--mat-band:76px;--mat-side:12px}
+ .home-hero{grid-template-rows:minmax(190px,1fr) auto minmax(110px,1fr)}
+ .home-hero img{width:calc(100% - 2 * var(--mat-side));justify-self:center}
+ .home-title{margin-top:var(--mat-band)}
+ .home-actions{position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:var(--mat-band);padding:0;grid-row:auto}
+}
+@media(orientation:landscape) and (max-height:450px){
+ :root{--mat-band:58px;--mat-side:18px}
+ .home-actions{bottom:0}
+ .art-caption{font-size:.85rem;gap:.1rem}
+ .hamburger-menu{width:48px;height:46px}
+}
+@media(prefers-reduced-motion:reduce){.photo-mat,.hamburger-menu,.home-actions{animation:none}}
+
+
+/* The image fits inside a real white mat, at its complete original ratio. */
+body,.home-hero{background:#fff}
+.home-hero{height:100vh;height:100dvh;min-height:0;display:grid;grid-template-rows:var(--mat-band) minmax(0,1fr) var(--mat-band);padding-inline:var(--mat-side)}
+.home-hero img{position:static;grid-row:2;display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;justify-self:center}
+.home-actions{grid-row:3;position:static;transform:none;justify-self:center;align-self:center;width:100%;height:auto;padding:0}
+.hamburger-menu{width:64px;height:56px;gap:7px;right:var(--mat-side);background:none}
+.hamburger-menu span{width:37px;height:3px;background:#171717}
+.hamburger-menu.active span:nth-child(1){transform:translateY(10px) rotate(45deg)}
+.hamburger-menu.active span:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
+@media(orientation:portrait){
+ .home-hero{height:auto;min-height:100vh;min-height:100dvh;grid-template-rows:var(--mat-band) minmax(95px,1fr) auto minmax(var(--mat-band),1fr)}
+ .home-hero img{grid-row:3;height:auto;width:100%}
+ .home-title{grid-row:2;position:static;transform:none;margin-top:0}
+ .home-actions{grid-row:4;position:static;transform:none;padding:1rem 0;align-self:center}
+}
+@media(orientation:landscape) and (max-height:450px){
+ .hamburger-menu{height:46px;width:54px;gap:6px}
+ .hamburger-menu span{width:32px;height:2.5px}
+ .hamburger-menu.active span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+ .hamburger-menu.active span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+}
+
+/* Widen the image on large landscape screens without stretching it. */
+@media(orientation:landscape){
+ .home-hero img{width:min(100%,max(82vw,calc((100dvh - 2 * var(--mat-band)) * 1.5)));object-fit:cover;object-position:50% 43%}
+}
+
+/* Bottom-weighted white mat. Reduce the upper margin to give the artwork more room. */
+@media(orientation:landscape){
+ :root{--mat-top:clamp(54px,4.6vh,72px);--mat-bottom:clamp(128px,15.5vh,195px)}
+ .home-hero{grid-template-rows:var(--mat-top) minmax(0,1fr) var(--mat-bottom)}
+ .home-hero img{width:min(100%,max(82vw,calc((100dvh - var(--mat-top) - var(--mat-bottom)) * 1.5)));object-fit:cover;object-position:50% 43%}
+ .home-title{top:calc(50% + (var(--mat-top) - var(--mat-bottom)) / 2)}
+ .hamburger-menu{top:calc(var(--mat-top) / 2);height:50px;width:70px;gap:7px}
+ .hamburger-menu span{width:42px;height:3.5px}
+ .hamburger-menu.active span:nth-child(1){transform:translateY(10.5px) rotate(45deg)}
+ .hamburger-menu.active span:nth-child(3){transform:translateY(-10.5px) rotate(-45deg)}
+}
+@media(orientation:landscape) and (max-height:450px){
+ :root{--mat-top:48px;--mat-bottom:82px}
+ .hamburger-menu{width:56px;height:44px;gap:6px}
+ .hamburger-menu span{width:34px;height:3px}
+ .hamburger-menu.active span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+ .hamburger-menu.active span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+}
+
+.hamburger-menu,.home-title{animation:none;opacity:1}
+@media(orientation:landscape){.home-hero img{width:100%;height:100%;object-fit:contain;object-position:center}}
+</style>
+</head>
+<body>
+<header class="menu-header">
+<button class="hamburger-menu" aria-label="Menu" aria-expanded="false" aria-controls="mainNav" id="hamburger" type="button"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+<nav class="main-nav" id="mainNav" aria-label="Main navigation"><ul>
+<li><a href="#" class="active" aria-current="page">Home</a></li>
+<li><a href="gallery.html">Portfolio</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact/index.html">Contact</a></li>
+</ul></nav>
+</header>
+<main class="home-hero">
+
+<img src="images/home-featured.webp" alt="Macro photograph of brown sugar and water on an iPad screen" width="2048" height="1365" fetchpriority="high" />
+<h1 class="home-title"><span class="title-name">dan bauman</span><span class="title-sub">photography</span></h1>
+<div class="home-actions">
+<p class="art-caption"><span>Brown sugar / water</span><span class="caption-sub">Macro photograph of an iPad screen</span></p>
+</div>
+</main>
+<script src="navigation.js"></script>
+<script>
+const menuButton=document.getElementById("hamburger");
+const menuState=()=>menuButton.setAttribute("aria-expanded",String(menuButton.classList.contains("active")));
+new MutationObserver(menuState).observe(menuButton,{attributes:true,attributeFilter:["class"]});
+menuState();
+</script>
+</body>
+</html>
